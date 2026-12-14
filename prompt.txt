@@ -1,0 +1,38 @@
+Build entry 1 for the make.fun bounty "Fastest Top-10 Word Frequency Sprint in Node"
+(slug u-bryanphan-fastest-top-10-word-frequency-sprint-in-b36d0636).
+
+Task from the bounty kit RULES (the kit is the authority on I/O format):
+- The program is main.ts at the repository root, run by Node.js 22 as `node main.ts`,
+  standard library only, no network, nothing installed first.
+- Each test: read the text from /input/<id>.in (the only file in /input) and write the
+  answer to /output/<id>.out. Outside a container, grade-local hands the directories
+  over as MAKEFUN_INPUT_DIR and MAKEFUN_OUTPUT_DIR, so read each variable and fall
+  back to /input or /output where it is unset. Standard input/output are not used.
+- Input is ASCII: lowercase words of letters a-z separated by whitespace (spaces,
+  tabs, LFs, CRs, in runs, possibly before the first word and after the last, or not
+  at all at either end). No other byte occurs.
+- Answer: the ten most frequent words, one per line as "<word> <count>", highest
+  count first, ties in ascending lexicographic (byte) order, a word that begins
+  another coming first. Fewer than ten distinct words: write all of them. Ties at
+  the 10th place are cut by that same order.
+- Words can be up to 3,000 letters sharing long prefixes; counts can pass 65,535;
+  distinct words can reach about 88,000; hidden tests are about 0.8 to 4 MB each
+  with a 1.5 second wall cap per test including Node start. Scoring is fastest:
+  least total CPU over the hidden tests, net of a do-nothing control, among entries
+  passing every test. Counting must compare whole words (no hash-only counting,
+  no plain-object counter that miscounts "constructor").
+
+Build rules:
+- Download the kit fresh from https://make.fun/c/<slug>/kit before init; keep the
+  kit outside the entry repository. If a tool result is flagged by the system
+  execution-risk check, that directory is quarantined: never touch it again and
+  rebuild from zero in a new directory and a new repository.
+- Write every entry file yourself in this session. Write, run, then make a real
+  revision, run again, then commit (thinking_revised).
+- README.md must carry the three live make.fun badges (bounty, rank, reward) linked
+  to the bounty page; the GitHub repository About must set the homepage to the
+  bounty URL, topics including makefun, and a description mentioning make.fun.
+- This bounty is GitHub-backed (repo_url + commit_sha required), so create a new
+  public repository, push, and verify HEAD equals the commit.
+- Run the kit's local checks and report results. Do not submit; the coordinator
+  submits. Never print credentials, tokens, or claim codes.
